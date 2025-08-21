@@ -1,0 +1,55 @@
+{
+  "languages": {
+    "ru": "Русский",
+    "en": "English",
+    "tk": "Türkmen",
+    "tr": "Türkçe"
+  },
+  "headerNames": {
+    "audios": "Aýdymlar",
+    "films": "Filmler",
+    "videos": "Wideolar",
+    "books": "Kitaplar",
+    "games": "Oýunlar",
+    "kids": "Çagalar üçin",
+    "flightInfo": "Uçuş hakynda"
+  },
+  "all": "Ählisi",
+  "notFound": "Maglumat ýok!",
+  "loading": "Ýüklenýär...",
+  "voices": "Sesleri",
+
+  "homePage": {
+    "cardTitles": {
+      "filmTitle": "Filmler",
+      "videoTitle": "Wideolar",
+      "audisTitle": "Sazlar",
+      "bookTitle": " Kitaplar",
+      "kidsTitle": " Çagalar üçin",
+      "gameTitle": " Oýunlar",
+      "flightInfoTitle": "Uçuş hakda"
+    },
+    "cardDescs": {
+      "filmDesc": "Kinonyň tolgundyryjy dünýäsini öwreniň",
+      "videoDesc": "Dinlemek üçin gyzykly podcastlar",
+      "audioDesc": "Dünýäniň meşhur aýdymlary",
+      "bookDesc": "Uçuş üçin gyzyklyja kitaplar",
+      "gameDesc": "Gyzykly oýunlar bilen wagtyňyzy gyzykly geçiriň",
+      "kidsDesc": "Çagalar üçin gyzykly wideolar",
+      "flightInfoDesc": "Uçuş hakynda maglumatlar"
+    }
+  },
+  "flightInfoPage": {
+    "planeName": "Ady",
+    "planeSpeed": "Tizligi",
+    "planeHeight": "Beýikligi"
+  },
+  "audioPage": {
+    "undefinedSingerName": "Bilinmeýän aýdymçy",
+    "played": "Şu wagt aýtdyrylýar"
+  },
+  "bookPage": {
+    "page": "Sahypa",
+    "kids": "Çagalar üçin"
+  }
+}

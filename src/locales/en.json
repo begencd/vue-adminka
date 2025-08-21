@@ -1,0 +1,54 @@
+{
+  "languages": {
+    "ru": "Русский",
+    "en": "English",
+    "tk": "Türkmen ",
+    "tr": "Türkçe"
+  },
+  "headerNames": {
+    "audios": "Songs",
+    "films": "Movies",
+    "videos": "Videos",
+    "books": "Books",
+    "games": "Games",
+    "kids": "For Kids",
+    "flightInfo": "Flight Info"
+  },
+  "all": "All",
+  "notFound": "No information!",
+  "loading": "Loading...",
+  "voices": "Voices",
+  "homePage": {
+    "cardTitles": {
+      "filmTitle": "Movies",
+      "videoTitle": "Videos",
+      "audisTitle": "Music",
+      "bookTitle": "Books",
+      "kidsTitle": "For Kids",
+      "gameTitle": "Games",
+      "flightInfoTitle": "Flight Info"
+    },
+    "cardDescs": {
+      "filmDesc": "Explore the exciting world of cinema",
+      "videoDesc": "Interesting podcasts to listen to",
+      "audioDesc": "World-famous songs",
+      "bookDesc": "Engaging books for your flight",
+      "gameDesc": "Have fun with entertaining games",
+      "kidsDesc": "Fun videos for children",
+      "flightInfoDesc": "Flight information"
+    }
+  },
+  "flightInfoPage": {
+    "planeName": "Name",
+    "planeSpeed": "Speed",
+    "planeHeight": "Altitude"
+  },
+  "audioPage": {
+    "undefinedSingerName": "Unknown artist",
+    "played": "Now playing"
+  },
+  "bookPage": {
+    "page": "Page",
+    "kids": "For Kids"
+  }
+}

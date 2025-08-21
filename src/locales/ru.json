@@ -1,0 +1,54 @@
+{
+  "languages": {
+    "ru": "Русский",
+    "en": "English",
+    "tk": "Türkmen ",
+    "tr": "Türkçe"
+  },
+  "headerNames": {
+    "audios": "Песни",
+    "films": "Фильмы",
+    "videos": "Видео",
+    "books": "Книги",
+    "games": "Игры",
+    "kids": "Для детей",
+    "flightInfo": "Информация о рейсе"
+  },
+  "all": "Все",
+  "notFound": "Нет информации!",
+  "loading": "Загрузка...",
+  "voices": "Голоса",
+  "homePage": {
+    "cardTitles": {
+      "filmTitle": "Фильмы",
+      "videoTitle": "Видео",
+      "audisTitle": "Музыка",
+      "bookTitle": "Книги",
+      "kidsTitle": "Для детей",
+      "gameTitle": "Игры",
+      "flightInfoTitle": "О рейсе"
+    },
+    "cardDescs": {
+      "filmDesc": "Откройте для себя захватывающий мир кино",
+      "videoDesc": "Интересные подкасты для прослушивания",
+      "audioDesc": "Всемирно известные песни",
+      "bookDesc": "Интересные книги для полета",
+      "gameDesc": "Проведите время с увлекательными играми",
+      "kidsDesc": "Весёлые видео для детей",
+      "flightInfoDesc": "Информация о рейсе"
+    }
+  },
+  "flightInfoPage": {
+    "planeName": "Название",
+    "planeSpeed": "Скорость",
+    "planeHeight": "Высота"
+  },
+  "audioPage": {
+    "undefinedSingerName": "Неизвестный исполнитель",
+    "played": "Сейчас играет"
+  },
+  "bookPage": {
+    "page": "Страница",
+    "kids": "Для детей"
+  }
+}

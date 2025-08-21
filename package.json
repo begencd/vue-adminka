@@ -1,0 +1,50 @@
+{
+  "name": "airlinestm_ui",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vue-tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@mdi/font": "^7.4.47",
+    "@tailwindcss/postcss": "^4.0.12",
+    "@tailwindcss/vite": "^4.0.12",
+    "@tanstack/vue-query": "^5.67.2",
+    "@types/node": "^22.13.10",
+    "@vueuse/components": "^13.0.0",
+    "@vueuse/core": "^13.0.0",
+    "axios": "^1.8.2",
+    "cesium": "^1.128.0",
+    "hls.js": "^1.6.2",
+    "lucide-vue-next": "^0.479.0",
+    "mersenne-twister": "^1.1.0",
+    "pdfjs-dist": "^5.0.375",
+    "pinia": "^3.0.1",
+    "pinia-plugin-persistedstate": "^4.2.0",
+    "plyr": "^3.7.8",
+    "postcss": "^8.5.3",
+    "swiper": "^11.2.5",
+    "tailwindcss": "^4.0.12",
+    "video.js": "^8.22.0",
+    "videojs-hlsjs": "^1.4.8",
+    "vite-plugin-cesium": "^1.2.23",
+    "vue": "^3.5.13",
+    "vue-cesium": "^3.2.9",
+    "vue-i18n": "^11.0.0-rc.1",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^28.0.3",
+    "@types/cesium": "^1.67.14",
+    "@vitejs/plugin-vue": "^5.2.3",
+    "@vue/tsconfig": "^0.7.0",
+    "sass": "^1.85.1",
+    "sass-loader": "^16.0.5",
+    "typescript": "~5.7.2",
+    "vite": "^6.2.0",
+    "vue-tsc": "^2.2.4"
+  }
+}

@@ -1,0 +1,15 @@
+export const API_ENDPOINTS = {
+  MOVIES: "movies/",
+  MOVIE_CATEGORIES: "movie-categories/",
+  MUSIC: "music/",
+  MUSIC_CATEGORIES: "music-categories/",
+  BANNERS: "banners/",
+  BOOKS: "books/",
+  BOOK_CATEGORIES: "book-categories/",
+  VIDEO: "videos/",
+  VIDEO_CATEGORIES: "video-categories/",
+  FLIGHT: "events/",
+  FLY_TIME: "fly-info",
+  PLACE_PHOTOS: "place-photos/",
+  KIDS: "kids/",
+};

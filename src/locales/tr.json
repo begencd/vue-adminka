@@ -1,0 +1,54 @@
+{
+  "languages": {
+    "ru": "Русский",
+    "en": "İngilizce",
+    "tk": "Türkmence",
+    "tr": "Türkçe"
+  },
+  "headerNames": {
+    "audios": "Şarkılar",
+    "films": "Filmler",
+    "videos": "Videolar",
+    "books": "Kitaplar",
+    "games": "Oyunlar",
+    "kids": "Çocuklar için",
+    "flightInfo": "Uçuş Bilgisi"
+  },
+  "all": "Tümü",
+  "notFound": "Bilgi yok!",
+  "loading": "Yükleniyor...",
+  "voices": "Sesler",
+  "homePage": {
+    "cardTitles": {
+      "filmTitle": "Filmler",
+      "videoTitle": "Videolar",
+      "audisTitle": "Müzikler",
+      "bookTitle": "Kitaplar",
+      "kidsTitle": "Çocuklar için",
+      "gameTitle": "Oyunlar",
+      "flightInfoTitle": "Uçuş Bilgisi"
+    },
+    "cardDescs": {
+      "filmDesc": "Sinemanın heyecan verici dünyasını keşfedin",
+      "videoDesc": "Dinlemek için ilginç podcastler",
+      "audioDesc": "Dünyaca ünlü şarkılar",
+      "bookDesc": "Uçuş için ilgi çekici kitaplar",
+      "gameDesc": "Eğlenceli oyunlarla zaman geçirin",
+      "kidsDesc": "Çocuklar için eğlenceli videolar",
+      "flightInfoDesc": "Uçuş hakkında bilgiler"
+    }
+  },
+  "flightInfoPage": {
+    "planeName": "Adı",
+    "planeSpeed": "Hızı",
+    "planeHeight": "Yüksekliği"
+  },
+  "audioPage": {
+    "undefinedSingerName": "Bilinmeyen sanatçı",
+    "played": "Şu anda çalıyor"
+  },
+  "bookPage": {
+    "page": "Sayfa",
+    "kids": "Çocuklar için"
+  }
+}

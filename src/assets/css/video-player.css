@@ -1,0 +1,545 @@
+.video-container {
+  position: relative;
+  width: 100%;
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  background: #000;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Courier New", Courier, monospace;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#main-video {
+  position: relative;
+  width: 100%;
+  height: auto;
+  outline: none;
+  display: block;
+  max-height: calc(100vh - 80px);
+}
+
+video::-webkit-media-controls {
+  display: none;
+}
+video::-moz-media-controls {
+  display: none;
+}
+video::-ms-media-controls {
+  display: none;
+}
+video::-o-media-controls {
+  display: none;
+}
+video::media-controls {
+  display: none;
+}
+
+.audio-player {
+  display: none;
+}
+
+.videoSpinner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0; /* inset-0 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 20;
+  pointer-events: none;
+}
+/* Spinner style */
+.videoSpinner .spinner {
+  animation: spin 1s linear infinite;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-bottom-color: #fff;
+  box-sizing: border-box;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Error Message --- */
+.error-message {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(220, 38, 38, 0.9);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  z-index: 30;
+  text-align: center;
+  max-width: 90%;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+/* --- Custom Controls Container --- */
+.controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.85),
+    rgba(0, 0, 0, 0.5),
+    transparent
+  );
+  box-shadow: 0 0 40px 10px rgba(0, 0, 0, 0.25);
+  z-index: 10;
+  transform: translateY(180%);
+  padding: 0px 10px;
+  transition: transform 0.3s ease-in-out;
+  box-sizing: border-box;
+}
+
+.controls.active {
+  transform: translateY(0);
+}
+
+/* Optional: Show controls on container hover if not already active */
+/* This might conflict with mousemove/mouseleave handlers, use carefully or remove */
+/* .video-container:hover .controls:not(.active) {
+    transform: translateY(0);
+} */
+
+/* --- Progress Area --- */
+
+/* Progress Bar (Input Type="Range") */
+.progress-area .progress-bar {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  width: 100%;
+  background: #f0f0f063;
+  cursor: pointer;
+  border: none;
+  margin: 0;
+  outline: none;
+  border-radius: 9999px;
+
+  /* background: linear-gradient(to right, #ff0000 0%, #ff0000 0%, #f0f0f063 0%, #f0f0f063 100%); */
+}
+
+/* Webkit (Chrome, Safari, Edge) Thumb */
+.progress-area .progress-bar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  border: none;
+  outline: none;
+  opacity: 1;
+  pointer-events: auto;
+  background: var(--color-green);
+  z-index: 4;
+  position: relative;
+  transition: transform 0.1s ease-in-out;
+}
+.progress-area .progress-bar:hover::-webkit-slider-thumb {
+  transform: scale(1.1);
+}
+
+.progress-bar::-webkit-slider-runnable-track {
+  height: 14px;
+  background: transparent;
+}
+
+.progress-bar::-moz-range-track {
+  height: 14px;
+  background: transparent;
+}
+
+/* Firefox Thumb */
+.progress-area .progress-bar::-moz-range-thumb {
+  -moz-appearance: none;
+  appearance: none;
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  border: none;
+  outline: none;
+  opacity: 1;
+  pointer-events: auto;
+  background: var(--color-green);
+  transition: transform 0.1s ease-in-out;
+}
+.progress-area .progress-bar:hover::-moz-range-thumb {
+  transform: scale(1.1);
+}
+
+/* --- Progress Area Time & Thumbnail (Not fully implemented in Vue, but styles provided) --- */
+/* Keep styles commented out or adapt if you implement thumbnail/time preview */
+/*
+.progressAreaTime {
+  position: absolute;
+  left: calc(var(--x) + 11px); // Requires JS to set --x CSS variable
+  transform: translateX(-50%);
+  bottom: 62px; // Position above controls
+  min-width: 60px;
+  text-align: center;
+  white-space: nowrap;
+  padding: 4px 6px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 400;
+  z-index: 1;
+  display: none; // Hidden by default
+  background: #00000080;
+  border-radius: 0.25rem;
+}
+.thumbnail {
+    position: absolute;
+    bottom: 92px; // Position above time
+    left: calc(var(--x) + 11px); // Requires JS to set --x CSS variable
+    transform: translateX(-50%);
+    width: 162px; // Thumbnail size
+    height: 90px;
+    border-radius: 3px;
+    display: none; // Hidden by default
+     background-size: cover; // Or match your thumbnail sprite needs
+     border: 2px solid #fff; // Optional border
+}
+*/
+
+/* --- Controls List (Bottom Row) --- */
+.controls-list {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+  width: 100%;
+  /* height: 80px; Adjust height as needed */
+  margin: 0;
+  margin-bottom: 8px;
+  margin-top: 4px;
+  box-sizing: border-box;
+}
+
+.controls-left,
+.controls-right {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 0.5rem;
+}
+
+/* Individual Control Icons */
+.controls .icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  padding: 5px;
+  border-radius: 50%;
+  transition: background-color 0.15s ease-in-out;
+  cursor: pointer;
+}
+.controls :not(.volume).icon:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Material Icons Specific Styling */
+.controls .icon .controls-icons {
+  font-size: 26px;
+  color: #fff;
+  /* cursor: pointer; 
+  user-select: none; /* Prevent selection */
+  -webkit-user-select: none;
+}
+
+/* Play/Pause Icon Specifics */
+.controls .icon .play_pause {
+  /* No specific size override needed if .controls-icons is set */
+}
+
+/* Volume Icon Specifics */
+.controls .icon .volume_icon {
+  /* No specific size override needed */
+}
+
+.controls .icon .volume_range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 0px;
+  height: 3px;
+  background: #fff;
+  cursor: pointer;
+  outline: none;
+  border: none;
+  transition: width 0.4s ease-in-out, opacity 0.4s ease-in-out;
+  opacity: 0;
+  vertical-align: middle;
+  margin-left: 5px;
+  border-radius: 9999px;
+}
+
+.controls .icon.volume:hover .volume_range {
+  width: 60px;
+  opacity: 1;
+}
+
+.controls .icon .volume_range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  outline: none;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+.controls .icon.volume:hover .volume_range::-webkit-slider-thumb {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.controls .icon .volume_range::-moz-range-thumb {
+  -moz-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  outline: none;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+.controls .icon.volume:hover .volume_range::-moz-range-thumb {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.controls .controls-left .timer {
+  display: inline-block;
+  font-size: 14px;
+  white-space: nowrap;
+  color: #fff;
+  margin-left: 5px;
+  text-align: center;
+  font-family: "Courier New", Courier, monospace;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Settings Button Specifics */
+.controls-right .icon.settingsBtn .controls-icons {
+  font-size: 24px;
+  transition: transform 0.3s ease-in-out;
+}
+/* Rotate settings icon when menu is active */
+.controls-right .icon.settingsBtn.active .controls-icons {
+  transform: rotate(45deg);
+}
+
+/* --- Settings Menu Popover --- */
+#settings {
+  position: absolute;
+  right: 25px;
+  bottom: 62px;
+  background: rgba(28, 28, 28, 0.9);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  width: 180px;
+  max-height: 200px;
+  height: auto;
+  color: #fff;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  z-index: 20;
+  display: none;
+  border-radius: 5px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+  padding: 5px 0;
+}
+
+/* State for visible settings menu */
+#settings.active {
+  display: block;
+}
+
+/* Scrollbar Styling (Webkit) */
+#settings::-webkit-scrollbar {
+  width: 8px;
+  background: transparent;
+}
+#settings::-webkit-scrollbar-thumb {
+  height: 20px;
+  border: 2px solid transparent;
+  background: rgba(83, 83, 83, 0.9);
+  border-radius: 20px;
+  background-clip: padding-box;
+}
+/* Scrollbar Styling (Firefox) */
+#settings {
+  scrollbar-color: rgba(83, 83, 83, 0.9) transparent;
+  scrollbar-width: thin;
+}
+
+/* Settings Sections (e.g., Playback Speed, Audio, Subtitles) */
+#settings .playback {
+  padding: 0;
+  margin: 0;
+}
+/* Separator line between sections */
+#settings .playback + .playback {
+  border-top: 1px solid rgb(83, 83, 83);
+  margin-top: 5px;
+  padding-top: 5px;
+}
+
+/* Settings Section Title */
+#settings .playback span {
+  font-size: 14px;
+  font-weight: 300;
+  padding: 8px 15px;
+  display: block;
+  color: #ccc;
+}
+
+/* Settings Menu List (ul) */
+#settings .playback ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  position: relative;
+}
+
+/* Settings Menu List Item (li) */
+#settings .playback ul li {
+  position: relative;
+  width: 100%;
+  cursor: pointer;
+  text-align: left;
+  padding: 8px 15px;
+  display: block;
+  font-size: 14px;
+  transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+  box-sizing: border-box;
+  color: #eee;
+}
+/* Hover effect for menu items */
+#settings .playback ul li:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+/* Active/Selected menu item */
+#settings .playback ul li.active {
+  background: var(--color-green);
+  color: #fff;
+  font-weight: 500;
+}
+
+/* Checkmark icon for active item (using Material Icons codepoint) */
+#settings .playback ul li.active::before {
+  content: "\e876";
+  font-family: "Material Icons";
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding-right: 5px;
+  font-size: 18px;
+  color: #fff;
+}
+
+/* Ensure text has padding to not be hidden by checkmark */
+#settings .playback ul li {
+  padding-left: 25px;
+}
+
+/* --- Fullscreen Styling --- */
+/* Styles when the player container is in fullscreen mode */
+.video-container.openFullScreen {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100vh !important;
+}
+.video-container.openFullScreen #main-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Responsive adjustments (Optional, based on first example) */
+@media (max-width: 430px) {
+  .video-container {
+    width: 100%;
+    /* height: 100vh; Adjust if needed */
+  }
+  .controls .icon .controls-icons {
+    font-size: 24px;
+  }
+  /* Hide picture in picture button if exists */
+  /* .picture_in_picutre {
+       display: none;
+   } */
+  .controls-left,
+  .controls-right {
+    gap: 0.3rem;
+  }
+  .controls .controls-left .timer {
+    font-size: 12px;
+    margin-left: 2px;
+  }
+  .volume-control:hover .volume_range {
+    width: 40px;
+  }
+  #settings {
+    width: 150px;
+    right: 10px;
+  }
+  #settings .playback span,
+  #settings .playback ul li {
+    padding: 6px 10px;
+  }
+  #settings .playback ul li {
+    padding-left: 20px;
+  }
+  #settings .playback ul li.active::before {
+    left: 3px;
+    font-size: 16px;
+  }
+  .error-message {
+    bottom: 60px;
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}
+
+/* Styles for ::cue (Subtitles/Captions) */
+.video-container ::cue {
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  font-size: 18px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9);
+  /* font-family: 'Arial', sans-serif; */
+  /* padding: 5px 8px; */
+}
